@@ -14,3 +14,19 @@ Welcome to the simulation-bridge wiki!
 - [ ]  **Add Granularity Point for Output Validation and Transformation** (Validate and transform simulation outputs before they are sent to the DT. In production environments, raw or full simulation results should not be passed directly, only selected and properly configured outputs should be forwarded)
 - [ ]  **Evaluate** benefits of using asyncio in protocol adapters (MQTT, RabbitMQ, REST) [Event loop-Natural fit for sim-bridge]
 - [ ]  **Validate sender for the signals** (Blinker)
+
+## Security Checklist
+
+- [ ]  All clients use same queues for requests and responses. All clients can see others responses. This situation might be true for all protocols except REST.
+- [ ]  Is there DoS problem here?
+- [ ]  What are the ways of E2E authenticating and securing comm between client, bridge and agents?
+- [ ]  Since signals are global, can a rogue comm protocol plugin spy on all the messages?
+- [ ]  Is there a possibility of arbitrary code execution at agents (from different directory or by swapping contents of files)?
+- [ ]  The simulation agents and probably bridge are vulnerable to DoS attacks.
+- [ ]  What happens when an agent / bridge deliberately alters the contents of yaml messages (for example, alter request_id / output variables etc.)?
+- [ ]  It is good to have a list of approved clients and agents for simulation bridge. The problem here is to verify the verification of the claimed identity. The only way could be PKI. In any case, PKI is needed for E2E encryption between clients, simulation bridge and agents. So it is probably a good way to go.
+
+## Examples
+
+- [ ]  The examples of agents require simulation bridge for them to work. If the client scripts of examples can work without simulation bridge, the demonstrations become easier.
+- [ ]  The current `--generate-project` flag is not copying the functional `simulation.yaml` for the examples. This should be done.
